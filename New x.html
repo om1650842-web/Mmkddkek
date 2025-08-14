@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DRIP CLIENT | MOBILE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Login Box */
+    .login-box {
+      background-color: #1e1e1e;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    .login-box h2 {
+      color: white;
+      margin-bottom: 20px;
+      border-bottom: 2px solid magenta;
+      padding-bottom: 10px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background-color: #2b2b2b;
+      color: white;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: magenta;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-box .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-group button {
+      flex: 1;
+    }
+
+    /* Main UI */
+    .menu-box {
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+      border-bottom: 2px solid magenta;
+      padding-bottom: 5px;
+    }
+
+    .tab {
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      font-weight: bold;
+      border-bottom: 2px solid magenta;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: magenta;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: magenta;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bottom-label {
+      margin-top: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="login-box" id="login">
+    <h2>DRIP CLIENT | MOBILE</h2>
+    <input type="text" id="userId" placeholder="Enter ID">
+
+    <div class="btn-group">
+      <button onclick="pasteClipboard()">Paste</button>
+      <button onclick="showMenu()">Access</button>
+    </div>
+  </div>
+
+  <!-- Main UI -->
+  <div class="menu-box hidden" id="menu">
+    <h2>DRIP CLIENT | MOBILE</h2>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('aimbot')">Aimbot</div>
+      <div class="tab" onclick="showTab('player')">Player</div>
+      <div class="tab" onclick="showTab('draw')">Draw</div>
+    </div>
+
+    <!-- Aimbot Tab -->
+    <div class="tab-content active" id="aimbot">
+      <div class="checkbox-group">
+        <label><input type="checkbox" checked> Enable Functions</label>
+        <label><input type="checkbox" checked> Aimbot Legit</label>
+        <label><input type="checkbox" checked> Silent Aim</label>
+        <label><input type="checkbox"> Aim Kill</label>
+        <label><input type="checkbox" checked> Aim Kill Cover</label>
+      </div>
+    </div>
+
+    <!-- Player Tab -->
+    <div class="tab-content" id="player">
+      <div class="checkbox-group">
+        <label><input type="checkbox"> Teleport 8m</label>
+        <label><input type="checkbox"> Ghost Player</label>
+        <label><input type="checkbox"> UP Player</label>
+        <label><input type="checkbox" checked> Speed Time</label>
+      </div>
+    </div>
+
+    <!-- Draw Tab -->
+    <div class="tab-content" id="draw">
+      <div class="checkbox-group">
+        <label><input type="checkbox"> Draw Line</label>
+        <label><input type="checkbox"> Draw Box</label>
+        <label><input type="checkbox"> Draw Skeleton</label>
+        <label><input type="checkbox"> Draw Healthbar</label>
+        <label><input type="checkbox"> Draw Name</label>
+        <label><input type="checkbox"> Draw Distance</label>
+      </div>
+
+      <div class="slider-label">
+        <label for="scale">Draw Scale:</label>
+        <span id="scaleValue">13</span>
+      </div>
+      <input type="range" id="scale" min="1" max="30" value="13" oninput="updateScaleValue(this.value)">
+
+      <div class="bottom-label">
+        Draw Pos : <strong>Top</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.tab').forEach(tab => {
+        if (tab.textContent.toLowerCase() === tabId) {
+          tab.classList.add('active');
+        }
+      });
+    }
+
+    function showMenu() {
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('menu').classList.remove('hidden');
+    }
+
+    function updateScaleValue(value) {
+      document.getElementById("scaleValue").textContent = value;
+    }
+
+    async function pasteClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById("userId").value = text;
+      } catch (err) {
+        alert("Clipboard access denied. Try a different browser.");
+      }
+    }
+  </script>
+</body>
+</html>
